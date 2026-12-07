@@ -34,7 +34,9 @@ Cuando entra una **Switch** y no hay un anfitrión real, el servidor le envía *
 
 ## Inicio rápido
 
-1. **Detén el servidor.**
+1. **Detén el servidor.** (Las capturas de abajo son salida real de un servidor 1.4.6.2 original que se parcheó y se reinició.)
+
+   ![Servidor 1.4.6.2 original corriendo antes del parche](docs/img/paso1-servidor-original.svg)
 2. Descarga el parcheador de la sección *Releases* y ejecútalo sobre tu `TerrariaServer.exe`:
    ```bash
    # Linux
@@ -44,10 +46,15 @@ Cuando entra una **Switch** y no hay un anfitrión real, el servidor le envía *
    # Windows
    ghosthost-patcher-win-x64.exe C:\ruta\al\servidor\TerrariaServer.exe
    ```
-   ![Render de terminal del parcheador: comprueba la versión, hace un respaldo y parchea el archivo](docs/img/terminal-patch.svg)
-3. Inicia el servidor. Cuando entre una Switch verás en la consola del servidor:
+   Primero `--check` (no cambia nada) y luego el parche:
 
-   ![Consola del servidor con la línea de GhostHost cuando entra una Switch](docs/img/terminal-server.svg)
+   ![--check sobre el servidor original](docs/img/paso2-check.svg)
+   ![Parcheo: respaldo, archivo parcheado y GhostHost.dll](docs/img/paso3-parche.svg)
+3. Inicia el servidor de nuevo. Corre normal en el 7777 (TCP y UDP):
+
+   ![Servidor parcheado corriendo](docs/img/paso5-corriendo.svg)
+
+   Cuando entre una Switch, la consola imprime `[GhostHost] anfitrion virtual enviado al jugador N (Switch)`.
 
 El parcheador guarda una copia como `TerrariaServer.exe.original` (no la pisa si ya existe) y copia `GhostHost.dll` junto al servidor.
 
@@ -55,7 +62,9 @@ El parcheador guarda una copia como `TerrariaServer.exe.original` (no la pisa si
 
 Comprueba la **versión** y la **estructura** de los métodos que edita, se niega a parchear dos veces, guarda un respaldo y puede restaurarlo:
 
-![Render de terminal: un segundo intento de parche se rechaza y --restore devuelve el original](docs/img/terminal-safety.svg)
+![Un segundo intento de parche se rechaza (código de salida 3)](docs/img/paso4-verificar.svg)
+
+![--restore devuelve el original](docs/img/paso6-restore.svg)
 
 | Opción | Efecto |
 |---|---|
@@ -103,7 +112,7 @@ Cualquiera de los dos scripts genera **ambos** binarios, sea cual sea el sistema
 
 ## Sobre las imágenes
 
-Los diagramas y renders de terminal de este README fueron **generados** para él. Los renders de terminal reproducen la salida real del parcheador (con rutas acortadas); la consola del servidor es un ejemplo. No hay fotos ni capturas de una Switch.
+Los dos diagramas fueron **generados** para este README. Las imágenes de terminal (`paso*.svg`) son renders SVG de **salida real**, capturada el 2026-12-07 de un servidor 1.4.6.2 original que se parcheó y se reinició (rutas acortadas a `…/server/` y el usuario reemplazado por `USER`; nada más cambió). No hay fotos ni capturas de una Switch.
 
 ## Aviso
 

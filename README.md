@@ -34,7 +34,9 @@ When a **Switch** joins and there is no real host, the server sends **only to th
 
 ## Quick start
 
-1. **Stop the server.**
+1. **Stop the server.** (Screenshots below are real output from a stock 1.4.6.2 server that was patched and restarted.)
+
+   ![Stock server 1.4.6.2 running before the patch](docs/img/paso1-servidor-original.svg)
 2. Download the patcher from the *Releases* page and run it on your `TerrariaServer.exe`:
    ```bash
    # Linux
@@ -44,10 +46,15 @@ When a **Switch** joins and there is no real host, the server sends **only to th
    # Windows
    ghosthost-patcher-win-x64.exe C:\path\to\server\TerrariaServer.exe
    ```
-   ![Terminal render of the patcher: it checks the version, makes a backup and patches the file](docs/img/terminal-patch.svg)
-3. Start the server. When a Switch joins, the server console shows:
+   First `--check` (changes nothing), then the patch itself:
 
-   ![Server console showing the GhostHost line when a Switch joins](docs/img/terminal-server.svg)
+   ![--check on the stock server](docs/img/paso2-check.svg)
+   ![Patching: backup, patched file and GhostHost.dll](docs/img/paso3-parche.svg)
+3. Start the server again. It runs normally on 7777 (TCP and UDP):
+
+   ![Patched server running](docs/img/paso5-corriendo.svg)
+
+   When a Switch joins, the console prints `[GhostHost] anfitrion virtual enviado al jugador N (Switch)`.
 
 The patcher saves a copy as `TerrariaServer.exe.original` (it never overwrites an existing one) and copies `GhostHost.dll` next to the server.
 
@@ -55,7 +62,9 @@ The patcher saves a copy as `TerrariaServer.exe.original` (it never overwrites a
 
 It checks the **version** and the **structure** of the methods it edits, refuses to patch twice, keeps a backup and can restore it:
 
-![Terminal render: a second patch attempt is refused and --restore brings back the original](docs/img/terminal-safety.svg)
+![A second patch attempt is refused (exit code 3)](docs/img/paso4-verificar.svg)
+
+![--restore brings back the original](docs/img/paso6-restore.svg)
 
 | Option | Effect |
 |---|---|
@@ -103,7 +112,7 @@ Either script produces **both** binaries, whatever system you build on: `dist/gh
 
 ## About the images
 
-The diagrams and terminal renders in this README were **generated** for it. The terminal renders reproduce the real output of the patcher (paths shortened); the server console is an example. There are no photos or screenshots of a Switch.
+The two diagrams were **generated** for this README. The terminal images (`paso*.svg`) are SVG renders of **real output**, captured on 2026-12-07 from a stock 1.4.6.2 server that was patched and restarted (paths shortened to `…/server/` and the user name replaced by `USER`; nothing else changed). There are no photos or screenshots of a Switch.
 
 ## Disclaimer
 

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="503" height="215" viewBox="0 0 503 215" role="img" aria-label="1 · Servidor original / stock server">
+<title>1 · Servidor original / stock server</title>
+<rect width="503" height="215" rx="10" fill="#0d1117" stroke="#30363d"/>
+<path d="M0 10a10 10 0 0 1 10-10h483a10 10 0 0 1 10 10v26H0z" fill="#161b22"/>
+<circle cx="22" cy="18" r="6" fill="#ff5f56"/><circle cx="42" cy="18" r="6" fill="#ffbd2e"/><circle cx="62" cy="18" r="6" fill="#27c93f"/>
+<text x="251" y="23" text-anchor="middle" font-family="'DejaVu Sans','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="12" fill="#8b949e">1 · Servidor original / stock server</text>
+<text x="24" y="60" font-family="'DejaVu Sans Mono','SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="14" xml:space="preserve"><tspan fill="#3fb950">$ </tspan><tspan fill="#e6edf3">sudo -u USER tmux capture-pane -p -t terraria</tspan></text>
+<text x="24" y="81" font-family="'DejaVu Sans Mono','SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#8b949e" xml:space="preserve">Terraria Server v1.4.6.2</text>
+<text x="24" y="123" font-family="'DejaVu Sans Mono','SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#8b949e" xml:space="preserve">Listening on port 7777</text>
+<text x="24" y="144" font-family="'DejaVu Sans Mono','SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#8b949e" xml:space="preserve">Type 'help' for a list of commands.</text>
+<text x="24" y="186" font-family="'DejaVu Sans Mono','SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#8b949e" xml:space="preserve">: Server started</text>
+</svg>

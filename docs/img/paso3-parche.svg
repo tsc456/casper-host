@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="806" height="362" viewBox="0 0 806 362" role="img" aria-label="3 · Parchear / patch">
+<title>3 · Parchear / patch</title>
+<rect width="806" height="362" rx="10" fill="#0d1117" stroke="#30363d"/>
+<path d="M0 10a10 10 0 0 1 10-10h786a10 10 0 0 1 10 10v26H0z" fill="#161b22"/>
+<circle cx="22" cy="18" r="6" fill="#ff5f56"/><circle cx="42" cy="18" r="6" fill="#ffbd2e"/><circle cx="62" cy="18" r="6" fill="#27c93f"/>
+<text x="403" y="23" text-anchor="middle" font-family="'DejaVu Sans','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="12" fill="#8b949e">3 · Parchear / patch</text>
+<text x="24" y="60" font-family="'DejaVu Sans Mono','SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="14" xml:space="preserve"><tspan fill="#3fb950">$ </tspan><tspan fill="#e6edf3">./ghosthost-patcher TerrariaServer.exe</tspan></text>
+<text x="24" y="81" font-family="'DejaVu Sans Mono','SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#c9d1d9" xml:space="preserve">Archivo:  …/server/TerrariaServer.exe</text>
+<text x="24" y="102" font-family="'DejaVu Sans Mono','SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#c9d1d9" xml:space="preserve">Version:  1.4.6.2 (soportada)</text>
+<text x="24" y="123" font-family="'DejaVu Sans Mono','SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#c9d1d9" xml:space="preserve">Estado:   sin parchear</text>
+<text x="24" y="144" font-family="'DejaVu Sans Mono','SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#c9d1d9" xml:space="preserve">Metodos:  estructura esperada</text>
+<text x="24" y="186" font-family="'DejaVu Sans Mono','SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#3fb950" xml:space="preserve">Respaldo: …/server/TerrariaServer.exe.original</text>
+<text x="24" y="207" font-family="'DejaVu Sans Mono','SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#3fb950" xml:space="preserve">Parcheado:   …/server/TerrariaServer.exe</text>
+<text x="24" y="228" font-family="'DejaVu Sans Mono','SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#3fb950" xml:space="preserve">Copiado:     …/server/GhostHost.dll</text>
+<text x="24" y="270" font-family="'DejaVu Sans Mono','SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#3fb950" xml:space="preserve">Listo. Reinicia el servidor. Con una Switch debe aparecer en consola:</text>
+<text x="24" y="291" font-family="'DejaVu Sans Mono','SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#79c0ff" xml:space="preserve">  [GhostHost] anfitrion virtual enviado al jugador N (Switch)</text>
+<text x="24" y="312" font-family="'DejaVu Sans Mono','SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#8b949e" xml:space="preserve">Para desactivarlo sin reinstalar: crea un archivo vacio 'ghosthost.off' junto al servidor.</text>
+<text x="24" y="333" font-family="'DejaVu Sans Mono','SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#8b949e" xml:space="preserve">(codigo de salida: 0)</text>
+</svg>

@@ -84,15 +84,21 @@ The patcher uses [Mono.Cecil](https://github.com/jbevain/cecil) to make 3 IL edi
 You need the .NET 10 SDK and **your own copy** of the server (`TerrariaServer.exe` and `FNA.dll`, version 1.4.6.2), because `GhostHost` is compiled against it:
 
 ```bash
+# Linux / macOS (or WSL / Git Bash on Windows)
 ./build.sh /path/to/your/server
-# produces dist/ghosthost-patcher-linux-x64 and dist/ghosthost-patcher-win-x64.exe
 ```
+```powershell
+# Windows (PowerShell)
+.\build.ps1 C:\path\to\your\server
+```
+
+Either script produces **both** binaries, whatever system you build on: `dist/ghosthost-patcher-linux-x64` and `dist/ghosthost-patcher-win-x64.exe`.
 
 ## Testing status
 
 - Tested on **Linux (Ubuntu) with Mono**, server 1.4.6.2, with **one** Switch: it joins and plays.
 - With several Switches: by design each one receives the virtual host separately (one logical host); **not tested in practice**.
-- **Windows**: the patcher builds but has not been run. `GhostHost.dll` targets .NET 4.0, so it should work with the Windows server.
+- **Windows**: the patcher builds but has not been run, and `build.ps1` has not been run either (`build.sh` is the tested one). `GhostHost.dll` targets .NET 4.0, so it should work with the Windows server.
 - The patched output is byte-for-byte identical to the server verified with the Switch.
 
 ## About the images

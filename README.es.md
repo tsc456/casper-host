@@ -84,15 +84,21 @@ El parcheador usa [Mono.Cecil](https://github.com/jbevain/cecil) para hacer 3 ca
 Necesitas el SDK de .NET 10 y **tu propia copia** del servidor (`TerrariaServer.exe` y `FNA.dll`, versión 1.4.6.2), porque `GhostHost` se compila contra ella:
 
 ```bash
+# Linux / macOS (o WSL / Git Bash en Windows)
 ./build.sh /ruta/a/tu/servidor
-# genera dist/ghosthost-patcher-linux-x64 y dist/ghosthost-patcher-win-x64.exe
 ```
+```powershell
+# Windows (PowerShell)
+.\build.ps1 C:\ruta\a\tu\servidor
+```
+
+Cualquiera de los dos scripts genera **ambos** binarios, sea cual sea el sistema donde compiles: `dist/ghosthost-patcher-linux-x64` y `dist/ghosthost-patcher-win-x64.exe`.
 
 ## Estado de las pruebas
 
 - Probado en **Linux (Ubuntu) con Mono**, servidor 1.4.6.2, con **una** Switch: entra y juega.
 - Con varias Switch: por diseño cada una recibe el anfitrión virtual por separado (un único anfitrión lógico); **no probado en la práctica**.
-- **Windows**: el parcheador compila, pero no se ha ejecutado. `GhostHost.dll` es .NET 4.0, así que debería funcionar con el servidor de Windows.
+- **Windows**: el parcheador compila, pero no se ha ejecutado, y `build.ps1` tampoco (el probado es `build.sh`). `GhostHost.dll` es .NET 4.0, así que debería funcionar con el servidor de Windows.
 - El resultado del parcheo es byte a byte idéntico al servidor verificado con la Switch.
 
 ## Sobre las imágenes

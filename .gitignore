@@ -1,0 +1,24 @@
+# Compilación
+bin/
+obj/
+build/
+# los binarios se publican en GitHub Releases, no en el repositorio
+dist/
+
+# NUNCA subir archivos del juego ni copias del servidor (son de Re-Logic)
+TerrariaServer*
+*.original
+FNA.dll
+GhostHost.dll
+*.wld
+*.wld.bak*
+*.plr
+
+# Datos privados / capturas / credenciales
+*.pcap
+*.pcapng
+*.jsonl
+.env
+.env.*
+*.key
+*.pem

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="468" viewBox="0 0 940 468" role="img" aria-label="Sin parche · Without the patch">
+<title>Sin parche · Without the patch</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8b949e"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3fb950"/></marker></defs>
+<rect width="940" height="468" rx="12" fill="#0d1117" stroke="#30363d"/>
+<text x="470" y="34" text-anchor="middle" font-family="'DejaVu Sans','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" font-weight="700" fill="#e6edf3">Sin parche · Without the patch</text>
+<rect x="60" y="56" width="220" height="50" rx="8" fill="#161b22" stroke="#e60012" stroke-width="2"/>
+<text x="170" y="78" text-anchor="middle" font-family="'DejaVu Sans','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="700" fill="#e6edf3">Nintendo Switch</text>
+<text x="170" y="96" text-anchor="middle" font-family="'DejaVu Sans','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="11" fill="#8b949e">cliente / client</text>
+<rect x="570" y="56" width="220" height="50" rx="8" fill="#161b22" stroke="#2ea043" stroke-width="2"/>
+<text x="680" y="78" text-anchor="middle" font-family="'DejaVu Sans','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="700" fill="#e6edf3">Servidor dedicado</text>
+<text x="680" y="96" text-anchor="middle" font-family="'DejaVu Sans','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="11" fill="#8b949e">dedicated server · Terraria 1.4.6.2</text>
+<line x1="170" y1="106" x2="170" y2="438" stroke="#30363d" stroke-width="2" stroke-dasharray="5 5"/>
+<line x1="680" y1="106" x2="680" y2="438" stroke="#30363d" stroke-width="2" stroke-dasharray="5 5"/>
+<line x1="174" y1="150" x2="676" y2="150" stroke="#8b949e" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="425" y="130" text-anchor="middle" font-family="'DejaVu Sans','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="600" fill="#e6edf3">1 · Se conecta (UDP 7777)</text>
+<text x="425" y="145" text-anchor="middle" font-family="'DejaVu Sans','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="11.5" fill="#8b949e">connects (UDP 7777)</text>
+<line x1="676" y1="216" x2="174" y2="216" stroke="#8b949e" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="425" y="196" text-anchor="middle" font-family="'DejaVu Sans','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="600" fill="#e6edf3">2 · Recibe el mundo completo</text>
+<text x="425" y="211" text-anchor="middle" font-family="'DejaVu Sans','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="11.5" fill="#8b949e">receives the full world</text>
+<line x1="676" y1="282" x2="174" y2="282" stroke="#d29922" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="425" y="262" text-anchor="middle" font-family="'DejaVu Sans','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="600" fill="#e6edf3">3 · Datos de otros jugadores: ninguno es anfitrión</text>
+<text x="425" y="277" text-anchor="middle" font-family="'DejaVu Sans','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="11.5" fill="#8b949e">other players' data: none is a host</text>
+<rect x="40" y="332" width="640" height="94" rx="10" fill="#2a1215" stroke="#f85149" stroke-width="2"/>
+<text x="360" y="360" text-anchor="middle" font-family="'DejaVu Sans','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" font-weight="700" fill="#f85149">✗ La Switch cierra la conexión</text>
+<text x="360" y="381" text-anchor="middle" font-family="'DejaVu Sans','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="12.5" fill="#e6edf3">«Asegúrate de estar conectado al mundo del jugador anfitrión»</text>
+<text x="360" y="400" text-anchor="middle" font-family="'DejaVu Sans','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="11.5" fill="#8b949e">the Switch closes the connection: no host player</text>
+</svg>

@@ -1,92 +1,108 @@
 # casper-host 👻
 
-*(el parcheador se llama `ghosthost-patcher`)*
+**English** · [Español](README.es.md)
 
-Permite que una **Nintendo Switch** se una a un **servidor dedicado de Terraria 1.4.6.2**.
+Lets a **Nintendo Switch** join a **Terraria 1.4.6.2 dedicated server**.
 
-> **English summary:** patches *your own copy* of the Terraria dedicated server (`TerrariaServer.exe`, v1.4.6.2) so that, when a Switch joins, the server sends it a *virtual host* (message 164 with `host = true`). Nothing is added to the world: no extra player, no effect on bosses or mobs. This repo contains **no Re-Logic code**; the patcher edits the executable you already own. Self-contained binaries for Linux/Windows go in the GitHub Releases.
+It patches *your own copy* of `TerrariaServer.exe` so that, when a Switch joins, the server sends it a **virtual host** (a "ghost"). Nothing is added to the world: no extra player, no effect on bosses or mobs.
 
-## El problema
+> *The tool itself is called `ghosthost-patcher`. Its messages are currently printed in Spanish.*
 
-Terraria 1.4.6 trae crossplay, pero la Switch rechaza los servidores dedicados con *"No puedes unirte a este mundo. Asegúrate de estar conectado al mundo del jugador anfitrión"*. La Switch descarga el mundo completo y, al final, **el propio cliente cierra la conexión**.
+## The problem
 
-La causa: la Switch exige haber recibido información de algún jugador marcado como **anfitrión**. El servidor solo marca así a un jugador que se conecta desde `127.0.0.1` (el que hace *Host & Play*). Un dedicado nunca tiene uno.
+Terraria 1.4.6 added crossplay, but the Switch refuses dedicated servers with *"You can't join this world. Make sure you're connected to the host player's world"* (in Spanish: *«Asegúrate de estar conectado al mundo del jugador anfitrión»*). The Switch downloads the whole world and then **its own client closes the connection**.
 
-## Qué hace el parche
+![Without the patch: the Switch connects, receives the world, sees no host player and closes the connection](docs/img/diagram-problem.svg)
 
-Cuando entra una **Switch** y no hay un anfitrión real, el servidor le envía **solo a ella** los datos de un anfitrión virtual (slot 0, `host = true`). Es solo información hacia ese cliente:
+**Why:** the Switch requires information about some player flagged as **host**. The server only flags a player that connects from `127.0.0.1` (the one doing *Host & Play*). A dedicated server never has one.
 
-- No se crea ningún jugador en el servidor: no cuenta para jefes, escalado de vida ni mobs.
-- Los demás jugadores (PC, móviles, Xbox, PlayStation) no ven nada distinto.
-- El slot 0 queda reservado, así que los jugadores reales empiezan en el 1: con `maxplayers=9` caben **8 reales**.
+## What the patch does
 
-## Requisitos
+When a **Switch** joins and there is no real host, the server sends **only to that client** the data of a virtual host (slot 0, `host = true`). It is just information sent to that one client:
 
-- Servidor dedicado de Terraria **1.4.6.2 exacto** (el parcheador se niega con otra versión).
-- Los `.exe` del servidor son .NET (Mono en Linux/macOS, .NET Framework en Windows). No hace falta instalar .NET para usar el parcheador: es autocontenido.
-- No es compatible con TShock ni tModLoader.
+![With casper-host: the server also sends a virtual host (message 164, host = true) and the Switch joins the world](docs/img/diagram-solution.svg)
 
-## Uso
+- No player is created on the server: it doesn't count for bosses, life scaling or mobs.
+- Other players (PC, mobile, Xbox, PlayStation) see nothing different.
+- Slot 0 is reserved, so real players start at slot 1: with `maxplayers=9` there is room for **8 real players**.
 
-1. **Detén el servidor.**
-2. Descarga el parcheador de la sección *Releases* y ejecútalo sobre tu `TerrariaServer.exe`:
-   ```
+## Requirements
+
+- Terraria dedicated server **exactly 1.4.6.2** (the patcher refuses any other version).
+- You don't need .NET installed: the patcher is self-contained (Linux x64 and Windows x64).
+- Not compatible with TShock or tModLoader.
+
+## Quick start
+
+1. **Stop the server.**
+2. Download the patcher from the *Releases* page and run it on your `TerrariaServer.exe`:
+   ```bash
    # Linux
    chmod +x ghosthost-patcher-linux-x64
-   ./ghosthost-patcher-linux-x64 /ruta/al/servidor/TerrariaServer.exe
+   ./ghosthost-patcher-linux-x64 /path/to/server/TerrariaServer.exe
 
    # Windows
-   ghosthost-patcher-win-x64.exe C:\ruta\al\servidor\TerrariaServer.exe
+   ghosthost-patcher-win-x64.exe C:\path\to\server\TerrariaServer.exe
    ```
-3. Inicia el servidor. Cuando entre una Switch verás en la consola:
-   ```
-   [GhostHost] anfitrion virtual enviado al jugador N (Switch)
-   ```
+   ![Terminal render of the patcher: it checks the version, makes a backup and patches the file](docs/img/terminal-patch.svg)
+3. Start the server. When a Switch joins, the server console shows:
 
-El parcheador guarda una copia como `TerrariaServer.exe.original` (no la pisa si ya existe) y copia `GhostHost.dll` junto al servidor.
+   ![Server console showing the GhostHost line when a Switch joins](docs/img/terminal-server.svg)
 
-| Opción | Efecto |
+The patcher saves a copy as `TerrariaServer.exe.original` (it never overwrites an existing one) and copies `GhostHost.dll` next to the server.
+
+## Safety
+
+It checks the **version** and the **structure** of the methods it edits, refuses to patch twice, keeps a backup and can restore it:
+
+![Terminal render: a second patch attempt is refused and --restore brings back the original](docs/img/terminal-safety.svg)
+
+| Option | Effect |
 |---|---|
-| `--check` | Solo informa versión y estado; no cambia nada. |
-| `--restore` | Vuelve al `.exe` original y borra `GhostHost.dll`. |
-| `--force` | Salta la comprobación de **versión** (la de estructura se mantiene). Bajo tu riesgo. |
+| `--check` | Only reports version and state; changes nothing. |
+| `--restore` | Brings back the original `.exe` and removes `GhostHost.dll`. |
+| `--force` | Skips the **version** check (the structure check stays). At your own risk. |
 
-Códigos de salida: `0` ok · `1` error · `2` versión no soportada · `3` ya parcheado · `4` estructura inesperada.
+Exit codes: `0` ok · `1` error · `2` unsupported version · `3` already patched · `4` unexpected structure.
 
-**Desactivar sin reinstalar:** crea un archivo vacío llamado `ghosthost.off` junto al servidor. Bórralo para reactivarlo.
+**Disable without reinstalling:** create an empty file named `ghosthost.off` next to the server. Delete it to enable again.
 
-**Actualizaciones:** actualizar el servidor reemplaza `TerrariaServer.exe` y **elimina el parche**; hay que volver a ejecutar el parcheador (y que soporte la versión nueva).
+**Updates:** updating the server replaces `TerrariaServer.exe` and **removes the patch**; run the patcher again. If an update changes the code the patch edits, the patcher will refuse and the patch must be adapted to the new version. If the change is in the **Switch client**, there is nothing to do from the server side.
 
-## Cómo funciona (resumen)
+## How it works
 
-El parcheador usa [Mono.Cecil](https://github.com/jbevain/cecil) para hacer 3 cambios de IL en tu `TerrariaServer.exe`:
+The patcher uses [Mono.Cecil](https://github.com/jbevain/cecil) to make 3 IL edits to your `TerrariaServer.exe`:
 
-1. `Netplay.FindNextOpenClientSlot`: empieza a buscar desde el slot 1.
-2. `Netplay.DoesPlayerSlotCountAsAHost`: devuelve `true` para el slot 0 mientras el anfitrión virtual esté activo.
-3. `NetMessage.SyncConnectedPlayer`: al final llama a `GhostHost.OnSynced`, que envía a la Switch los mensajes 14, 4, 164 (con `host = true`) y 13 sobre el slot 0.
+1. `Netplay.FindNextOpenClientSlot`: starts searching from slot 1.
+2. `Netplay.DoesPlayerSlotCountAsAHost`: returns `true` for slot 0 while the virtual host is active.
+3. `NetMessage.SyncConnectedPlayer`: at the end calls `GhostHost.OnSynced`, which sends the Switch messages 14, 4, 164 (with `host = true`) and 13 about slot 0.
 
-`GhostHost.dll` (código de este repo, `src/GhostHost`) se incrusta dentro del parcheador. La documentación completa del diagnóstico está en la memoria técnica.
+`GhostHost.dll` (code in this repo, `src/GhostHost`) is embedded inside the patcher.
 
-## Compilar desde el código
+## Build from source
 
-Necesitas el SDK de .NET 10 y **tu propia copia** del servidor (`TerrariaServer.exe` y `FNA.dll`, versión 1.4.6.2), porque `GhostHost` se compila contra ella:
+You need the .NET 10 SDK and **your own copy** of the server (`TerrariaServer.exe` and `FNA.dll`, version 1.4.6.2), because `GhostHost` is compiled against it:
 
+```bash
+./build.sh /path/to/your/server
+# produces dist/ghosthost-patcher-linux-x64 and dist/ghosthost-patcher-win-x64.exe
 ```
-./build.sh /ruta/a/tu/servidor
-# genera dist/ghosthost-patcher-linux-x64 y dist/ghosthost-patcher-win-x64.exe
-```
 
-## Estado de las pruebas
+## Testing status
 
-- Probado en **Linux (Ubuntu) con Mono**, servidor 1.4.6.2, con **una** Switch: entra y juega.
-- Con varias Switch: por el código cada una recibe el anfitrión virtual por separado (un único anfitrión lógico); **no probado en la práctica**.
-- **Windows**: el parcheador compila, pero no se ha probado. `GhostHost.dll` es .NET 4.0, así que debería funcionar con el servidor de Windows.
-- El resultado del parcheo es byte a byte idéntico al servidor verificado con la Switch.
+- Tested on **Linux (Ubuntu) with Mono**, server 1.4.6.2, with **one** Switch: it joins and plays.
+- With several Switches: by design each one receives the virtual host separately (one logical host); **not tested in practice**.
+- **Windows**: the patcher builds but has not been run. `GhostHost.dll` targets .NET 4.0, so it should work with the Windows server.
+- The patched output is byte-for-byte identical to the server verified with the Switch.
 
-## Aviso
+## About the images
 
-Proyecto independiente, **no afiliado a Re-Logic ni a Nintendo**. No incluye ni distribuye código de Terraria: modifica localmente el ejecutable que ya posees. El parche hace que el servidor envíe datos de anfitrión a un cliente Switch para sortear una comprobación del juego; úsalo bajo tu propia responsabilidad y revisa los términos de uso que te apliquen. Un parche de Terraria puede romperlo en cualquier momento.
+The diagrams and terminal renders in this README were **generated** for it. The terminal renders reproduce the real output of the patcher (paths shortened); the server console is an example. There are no photos or screenshots of a Switch.
 
-## Licencia
+## Disclaimer
 
-MIT (ver `LICENSE`). Cubre solo el código de este repositorio; Terraria pertenece a Re-Logic.
+Independent project, **not affiliated with Re-Logic or Nintendo**. It contains and distributes no Terraria code: it modifies locally the executable you already own. The patch makes the server send host data to a Switch client to get past a check in the game; use it at your own responsibility and review the terms that apply to you. A Terraria update can break it at any time.
+
+## License
+
+MIT (see `LICENSE`). It covers only the code in this repository; Terraria belongs to Re-Logic.

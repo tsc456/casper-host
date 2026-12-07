@@ -101,7 +101,7 @@ Los diagramas y renders de terminal de este README fueron **generados** para él
 
 ## Aviso
 
-Proyecto independiente, **no afiliado a Re-Logic ni a Nintendo**. No incluye ni distribuye código de Terraria: modifica localmente el ejecutable que ya posees. El parche hace que el servidor envíe datos de anfitrión a un cliente Switch para sortear una comprobación del juego; úsalo bajo tu propia responsabilidad y revisa los términos de uso que te apliquen. Una actualización de Terraria puede romperlo en cualquier momento.
+Proyecto independiente, **no afiliado a Re-Logic ni a Nintendo**. No incluye ni distribuye código de Terraria: modifica localmente el ejecutable que ya posees. El parche hace que el servidor envíe datos de anfitrión a un cliente Switch para sortear una comprobación del juego; úsalo bajo tu propia responsabilidad y revisa los términos de uso que te apliquen. Una actualización de Terraria o de Terraria Server puede romper el parche en cualquier momento. Se espera que casper-host se actualice con cada actualización de Terraria y de Terraria Server.
 
 ## Licencia
 

@@ -101,7 +101,7 @@ The diagrams and terminal renders in this README were **generated** for it. The 
 
 ## Disclaimer
 
-Independent project, **not affiliated with Re-Logic or Nintendo**. It contains and distributes no Terraria code: it modifies locally the executable you already own. The patch makes the server send host data to a Switch client to get past a check in the game; use it at your own responsibility and review the terms that apply to you. A Terraria update can break it at any time.
+Independent project, **not affiliated with Re-Logic or Nintendo**. It contains and distributes no Terraria code: it modifies locally the executable you already own. The patch makes the server send host data to a Switch client to get past a check in the game; use it at your own responsibility and review the terms that apply to you. An update to Terraria or to Terraria Server can break the patch at any time. The intention is for casper-host to be updated with every Terraria and Terraria Server update.
 
 ## License
 

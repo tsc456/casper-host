@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -70,8 +71,8 @@ static class Program
         else Console.WriteLine("\nRespaldo ya existente (no se toca): " + backup);
 
         string tmp = path + ".tmp";
-        mod.Write(tmp);
-        File.Move(tmp, path, true);
+        try { mod.Write(tmp); File.Move(tmp, path, true); }
+        finally { if (File.Exists(tmp)) File.Delete(tmp); }
         File.WriteAllBytes(dllOut, ghost);
         Console.WriteLine("Parcheado:   " + path);
         Console.WriteLine("Copiado:     " + dllOut);
@@ -97,8 +98,62 @@ Detén el servidor antes de parchear.");
     {
         var res = new DefaultAssemblyResolver();
         res.AddSearchDirectory(dir);
+        var meta = new TolerantResolver(res);
         // se lee desde memoria para poder reescribir el mismo archivo despues
-        return ModuleDefinition.ReadModule(new MemoryStream(File.ReadAllBytes(path)), new ReaderParameters { AssemblyResolver = res });
+        var mod = ModuleDefinition.ReadModule(new MemoryStream(File.ReadAllBytes(path)), new ReaderParameters { AssemblyResolver = res, MetadataResolver = meta });
+        meta.Learn(mod);
+        return mod;
+    }
+
+    // Cecil necesita resolver los tipos enum de los valores por defecto de parametros al escribir.
+    // Si el exe referencia ensamblados que no estan junto a el (p. ej. XNA en la carpeta de Steam en Windows),
+    // se fabrica un enum de reemplazo con el tipo subyacente de la constante. No se escribe en el resultado.
+    sealed class TolerantResolver : MetadataResolver
+    {
+        readonly Dictionary<string, TypeReference> under = new Dictionary<string, TypeReference>();
+        readonly Dictionary<string, TypeDefinition> stubs = new Dictionary<string, TypeDefinition>();
+        ModuleDefinition mod;
+        public TolerantResolver(IAssemblyResolver r) : base(r) { }
+
+        public void Learn(ModuleDefinition m)
+        {
+            mod = m;
+            foreach (var t in m.GetTypes())
+                foreach (var meth in t.Methods)
+                    foreach (var prm in meth.Parameters)
+                        if (prm.HasConstant && prm.Constant != null && !prm.ParameterType.IsPrimitive)
+                            under[prm.ParameterType.FullName] = Prim(m, prm.Constant.GetType());
+        }
+
+        static TypeReference Prim(ModuleDefinition m, Type t)
+        {
+            var ts = m.TypeSystem;
+            switch (Type.GetTypeCode(t))
+            {
+                case TypeCode.Byte: return ts.Byte;
+                case TypeCode.SByte: return ts.SByte;
+                case TypeCode.Int16: return ts.Int16;
+                case TypeCode.UInt16: return ts.UInt16;
+                case TypeCode.UInt32: return ts.UInt32;
+                case TypeCode.Int64: return ts.Int64;
+                case TypeCode.UInt64: return ts.UInt64;
+                default: return ts.Int32;
+            }
+        }
+
+        public override TypeDefinition Resolve(TypeReference type)
+        {
+            try { var r = base.Resolve(type); if (r != null) return r; }
+            catch (AssemblyResolutionException) { }
+            TypeDefinition stub;
+            if (stubs.TryGetValue(type.FullName, out stub)) return stub;
+            stub = new TypeDefinition(type.Namespace, type.Name, Mono.Cecil.TypeAttributes.Public | Mono.Cecil.TypeAttributes.Sealed, mod.ImportReference(typeof(Enum)));
+            TypeReference u;
+            if (!under.TryGetValue(type.FullName, out u)) u = mod.TypeSystem.Int32;
+            stub.Fields.Add(new FieldDefinition("value__", Mono.Cecil.FieldAttributes.Public | Mono.Cecil.FieldAttributes.SpecialName | Mono.Cecil.FieldAttributes.RTSpecialName, u));
+            stubs[type.FullName] = stub;
+            return stub;
+        }
     }
 
     static MethodDefinition Method(ModuleDefinition m, string type, string name, int nparams)
